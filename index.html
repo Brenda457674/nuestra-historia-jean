@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07040d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nuestra Historia – Brenda &amp; Jean ❤️" />
+  <meta property="og:description" content="Una pequeña película romántica animada creada especialmente para ti, Jean. Te amo ❤️" />
+  <title>Nuestra Historia – Brenda &amp; Jean ❤️</title>
+  <meta name="description" content="Una pequeña película romántica animada para Jean. Te amo, Jean." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Ambient Canvas Layers -->
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Pink Illumination Overlay for Finale -->
+    <div id="pink-glow-overlay" class="pink-glow-overlay" aria-hidden="true"></div>
+
+    <!-- Top Elegant HUD Brand (no audio buttons) -->
+    <header class="hud-bar" role="banner">
+      <div class="hud-brand">
+        <span class="hud-heart" aria-hidden="true">💗</span>
+        <span class="hud-title">Brenda &amp; Jean</span>
+      </div>
+    </header>
+
+    <audio id="bg-music" preload="auto" loop playsinline aria-hidden="true"></audio>
+
+    <!-- Scene Progress Bar (visible during movie) -->
+    <nav id="scene-progress" class="scene-progress hidden" aria-label="Progreso de la historia">
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="progress-dots" id="progress-dots">
+        <button class="p-dot" data-scene="1" title="Escena 1: Dos caminos" aria-label="Ir a Escena 1"></button>
+        <button class="p-dot" data-scene="2" title="Escena 2: Tomados de la mano" aria-label="Ir a Escena 2"></button>
+        <button class="p-dot" data-scene="3" title="Escena 3: Nuestros momentos" aria-label="Ir a Escena 3"></button>
+        <button class="p-dot" data-scene="4" title="Escena 4: Gracias por mi amor" aria-label="Ir a Escena 4"></button>
+        <button class="p-dot" data-scene="5" title="Escena 5: Nuestro matrimonio" aria-label="Ir a Escena 5"></button>
+        <button class="p-dot" data-scene="6" title="Escena 6: Nuestro hogar" aria-label="Ir a Escena 6"></button>
+        <button class="p-dot" data-scene="7" title="Escena 7: Un nuevo comienzo" aria-label="Ir a Escena 7"></button>
+        <button class="p-dot" data-scene="8" title="Escena 8: Nuestra pequeña Amity" aria-label="Ir a Escena 8"></button>
+        <button class="p-dot" data-scene="9" title="Escena 9: Nuestro sueño" aria-label="Ir a Escena 9"></button>
+        <button class="p-dot" data-scene="10" title="Escena 10: Nuestro futuro" aria-label="Ir a Escena 10"></button>
+      </div>
+      <span id="scene-badge" class="scene-badge">Escena 1 / 10</span>
+    </nav>
+
+    <!-- INTRO SCREEN -->
+    <section id="intro-screen" class="intro-screen active" aria-label="Introducción">
+      <div class="intro-content">
+        <div class="beating-heart-wrap" aria-hidden="true">
+          <div class="heart-aura"></div>
+          <svg class="beating-heart-svg" viewBox="0 0 120 110">
+            <defs>
+              <radialGradient id="introHeartGrad" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#ffd1e3" />
+                <stop offset="45%" stop-color="#ff5c8a" />
+                <stop offset="100%" stop-color="#c9184a" />
+              </radialGradient>
+              <filter id="introHeartGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d="M60 100 C60 100 10 68 10 34 C10 16 25 6 40 6 C50 6 57 12 60 19 C63 12 70 6 80 6 C95 6 110 16 110 34 C110 68 60 100 60 100 Z"
+              fill="url(#introHeartGrad)"
+              filter="url(#introHeartGlow)"
+            />
+            <path
+              d="M28 24 C22 28 20 36 22 42"
+              stroke="#ffffff"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              fill="none"
+              opacity="0.65"
+            />
+          </svg>
+        </div>
+
+        <div class="intro-texts">
+          <p id="intro-line-1" class="intro-line">Hay historias que merecen ser contadas...</p>
+          <p id="intro-line-2" class="intro-line intro-line-accent">Y esta es la nuestra, Jean. ❤️</p>
+        </div>
+
+        <button id="btn-start" class="btn-romantic hidden-btn" type="button">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Descubrir nuestra historia 💗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CINEMATIC MOVIE STAGE -->
+    <main id="movie-stage" class="movie-stage hidden" aria-live="polite">
+      <!-- Backdrop Layers -->
+      <div id="scenery-layer" class="scenery-layer">
+        <div id="sky-gradient" class="sky-gradient"></div>
+        <div id="celestial-body" class="celestial-body"></div>
+        <div id="distant-hills" class="distant-hills"></div>
+        <div id="sakura-trees" class="sakura-trees"></div>
+
+        <!-- Dream Scenery Props (Wedding Arch & Cozy Home) -->
+        <div id="wedding-arch" class="scenery-prop wedding-arch hidden" aria-hidden="true">
+          <svg viewBox="0 0 260 220" class="prop-svg">
+            <path d="M30 220 L30 95 Q30 22 130 22 Q230 22 230 95 L230 220" fill="none" stroke="#fff0f6" stroke-width="8" stroke-linecap="round" opacity="0.9" />
+            <circle cx="50" cy="58" r="16" fill="#ffd6e6" opacity="0.9" />
+            <circle cx="82" cy="34" r="18" fill="#ffffff" opacity="0.92" />
+            <circle cx="130" cy="24" r="20" fill="#ff9ebb" opacity="0.9" />
+            <circle cx="178" cy="34" r="18" fill="#ffffff" opacity="0.92" />
+            <circle cx="210" cy="58" r="16" fill="#ffd6e6" opacity="0.9" />
+            <circle cx="34" cy="110" r="14" fill="#ffb3c6" opacity="0.85" />
+            <circle cx="226" cy="110" r="14" fill="#ffb3c6" opacity="0.85" />
+          </svg>
+        </div>
+
+        <div id="cozy-home" class="scenery-prop cozy-home hidden" aria-hidden="true">
+          <svg viewBox="0 0 320 220" class="prop-svg">
+            <!-- Warm house body -->
+            <rect x="60" y="96" width="200" height="120" rx="8" fill="#2d1c38" stroke="#ffb3c6" stroke-width="2" />
+            <!-- Roof -->
+            <path d="M40 102 L160 28 L280 102 Z" fill="#4a2545" stroke="#ffd6e6" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Chimney -->
+            <rect x="210" y="42" width="22" height="36" rx="3" fill="#3a1d3a" />
+            <!-- Glowing Warm Windows -->
+            <rect x="85" y="122" width="44" height="40" rx="6" fill="#ffe6a8" opacity="0.88" />
+            <line x1="107" y1="122" x2="107" y2="162" stroke="#5a3448" stroke-width="2.5" />
+            <line x1="85" y1="142" x2="129" y2="142" stroke="#5a3448" stroke-width="2.5" />
+            <rect x="191" y="122" width="44" height="40" rx="6" fill="#ffe6a8" opacity="0.88" />
+            <line x1="213" y1="122" x2="213" y2="162" stroke="#5a3448" stroke-width="2.5" />
+            <line x1="191" y1="142" x2="235" y2="142" stroke="#5a3448" stroke-width="2.5" />
+            <!-- Cozy Door -->
+            <rect x="142" y="144" width="36" height="72" rx="18" fill="#703556" stroke="#ffd6e6" stroke-width="2" />
+            <circle cx="170" cy="182" r="3" fill="#ffe8a3" />
+          </svg>
+        </div>
+
+        <div id="ground-layer" class="ground-layer">
+          <div id="ground-flowers" class="ground-flowers"></div>
+        </div>
+      </div>
+
+      <!-- Cinematic Vignette & Letterbox -->
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="letterbox-top" aria-hidden="true"></div>
+      <div class="letterbox-bottom" aria-hidden="true"></div>
+
+      <!-- Scene Title Pill -->
+      <div id="scene-title-pill" class="scene-title-pill">
+        <span id="scene-title-text">Escena 1: Dos caminos que se encuentran</span>
+      </div>
+
+      <!-- Character Stage -->
+      <div id="camera-rig" class="camera-rig">
+        <div id="characters-layer" class="characters-layer">
+          <!-- Shared Umbrella (used in Scene 3 rain) -->
+          <div id="shared-umbrella" class="shared-umbrella hidden" aria-hidden="true">
+            <svg viewBox="0 0 180 150" class="umbrella-svg">
+              <defs>
+                <linearGradient id="umbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff9ebb" />
+                  <stop offset="50%" stop-color="#ff6b9d" />
+                  <stop offset="100%" stop-color="#d6336c" />
+                </linearGradient>
+              </defs>
+              <path d="M12 72 Q90 8 168 72 Q145 64 128 72 Q108 64 90 72 Q72 64 52 72 Q35 64 12 72 Z" fill="url(#umbGrad)" stroke="#ffd6e5" stroke-width="2" />
+              <line x1="90" y1="18" x2="90" y2="132" stroke="#f8d7e3" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M90 132 Q90 144 80 144 Q72 144 72 136" fill="none" stroke="#f8d7e3" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="90" cy="14" r="3.5" fill="#ffd6e5" />
+            </svg>
+          </div>
+
+          <!-- Beating Love Heart Above Couple (Scene 4) -->
+          <div id="couple-heart-aura" class="couple-heart-aura hidden" aria-hidden="true">
+            <svg viewBox="0 0 80 75" class="couple-heart-svg">
+              <path d="M40 68 C40 68 6 46 6 23 C6 11 16 4 26 4 C33 4 38 8 40 13 C42 8 47 4 54 4 C64 4 74 11 74 23 C74 46 40 68 40 68 Z" fill="#ff4d88" />
+            </svg>
+          </div>
+
+          <!-- Brenda, Jean & Amity SVG containers injected by characters.js -->
+          <div id="brenda-actor" class="actor actor-brenda" data-character="brenda"></div>
+          <div id="amity-actor" class="actor actor-amity hidden" data-character="amity"></div>
+          <div id="jean-actor" class="actor actor-jean" data-character="jean"></div>
+        </div>
+      </div>
+
+      <!-- Subtitle / Narrative Overlay -->
+      <div id="narrative-box" class="narrative-box">
+        <div id="narrative-content" class="narrative-content"></div>
+      </div>
+
+      <!-- Moment Sub-caption (for Scene 3 vignettes) -->
+      <div id="moment-chip" class="moment-chip hidden"></div>
+
+      <!-- Finale Interactive Controls -->
+      <div id="finale-actions" class="finale-actions hidden">
+        <button id="btn-surprise" class="btn-romantic" type="button">
+          <span class="btn-glow"></span>
+          <span class="btn-text">Tengo algo más para ti ❤️</span>
+        </button>
+      </div>
+
+      <!-- Special Finale Message Modal/Overlay -->
+      <div id="surprise-overlay" class="surprise-overlay hidden" role="dialog" aria-modal="true" aria-label="Mensaje especial para Jean">
+        <div class="surprise-card">
+          <div class="surprise-hearts-badge" aria-hidden="true">💖✨</div>
+          <p class="surprise-quote">
+            Si pudiera volver a elegir, me gustaría volver a encontrarte.
+          </p>
+          <p class="surprise-love">Te amo, Jean. ❤️</p>
+          <button id="btn-replay" class="btn-romantic btn-replay" type="button">
+            <span class="btn-glow"></span>
+            <span class="btn-text">Volver a ver nuestra historia</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Movie Navigation -->
+      <div class="movie-nav">
+        <button id="btn-prev-scene" class="nav-pill" type="button" title="Escena anterior" aria-label="Escena anterior">‹ Anterior</button>
+        <button id="btn-next-scene" class="nav-pill" type="button" title="Siguiente escena" aria-label="Siguiente escena">Siguiente ›</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="particles.js"></script>
+  <script src="characters.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
